@@ -105,3 +105,13 @@ def test_numeric_triggers_only_on_sensors(home):
         rule["triggers"] = [{"trigger": "numeric_state", "entity_id": ent["entity_id"], "above": 20}]
         v_ok = validate(json.dumps(rule), reg).stage == "ok"
         assert v_ok == accepts(reg, rule) == (ent["domain"] == "sensor")
+
+
+def test_whitespace_flag():
+    """Compact grammar rejects pretty-printed JSON; the flexible grammar accepts it."""
+    info = xg.TokenizerInfo([bytes([i]) for i in range(256)])
+    pretty = json.dumps(RULE, indent=2)
+    for flexible in (False, True):
+        g = GrammarCache(tokenizer_info=info, any_whitespace=flexible).get(REGS["h93"])
+        m = xg.GrammarMatcher(g, terminate_without_stop_token=True)
+        assert (m.accept_string(pretty) and m.is_terminated()) == flexible

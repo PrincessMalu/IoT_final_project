@@ -1,0 +1,12 @@
+# Pinned dependencies for the generation side (tested locally on Python 3.14).
+# Person 1's requirements.txt at the repo root is left unchanged.
+# In Colab, torch is NOT reinstalled (Colab's CUDA build is kept); its version is
+# printed by the pilot notebook and should be reported with these.
+torch==2.15.0
+transformers==5.23.0
+accelerate==1.16.0
+xgrammar==0.2.9
+pyyaml==6.0.3
+pytest==9.2.0
+matplotlib==3.11.2
+numpy==2.5.5

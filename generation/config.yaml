@@ -13,6 +13,12 @@ thinking: false
 # Constrained-decoding library for Condition B. Only xgrammar is implemented.
 library: xgrammar
 
+# Condition B whitespace. false = compact JSON only (", " and ": " separators,
+# no newlines). true = the model may indent/pretty-print as it does in A and C,
+# with at most max_whitespace consecutive whitespace characters.
+grammar_any_whitespace: false
+grammar_max_whitespace: 32
+
 seed: 42
 
 # Qwen3 model card recommended sampling settings, one set per mode.

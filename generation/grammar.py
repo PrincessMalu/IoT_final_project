@@ -137,11 +137,17 @@ def home_schema(registry):
 class GrammarCache:
     """Compiles each home's schema once per tokenizer and keeps it in memory."""
 
-    def __init__(self, tokenizer=None, vocab_size=None, tokenizer_info=None):
-        """Pass a Hugging Face tokenizer, or a ready xgrammar TokenizerInfo (tests)."""
+    def __init__(self, tokenizer=None, vocab_size=None, stop_token_ids=None, tokenizer_info=None,
+                 any_whitespace=False, max_whitespace=32):
+        """Pass a Hugging Face tokenizer, or a ready xgrammar TokenizerInfo (tests).
+        any_whitespace=False forces compact JSON; True allows pretty-printing."""
         import xgrammar as xg
-        info = tokenizer_info or xg.TokenizerInfo.from_huggingface(tokenizer, vocab_size=vocab_size)
+        info = tokenizer_info or xg.TokenizerInfo.from_huggingface(
+            tokenizer, vocab_size=vocab_size, stop_token_ids=stop_token_ids)
         self.compiler = xg.GrammarCompiler(info)
+        self.ws = {"any_whitespace": any_whitespace}
+        if any_whitespace:
+            self.ws["max_whitespace_cnt"] = max_whitespace
         self.cache = {}
         self.compile_seconds = {}
 
@@ -151,6 +157,6 @@ class GrammarCache:
         if home not in self.cache:
             t0 = time.perf_counter()
             self.cache[home] = self.compiler.compile_json_schema(
-                json.dumps(home_schema(registry)), any_whitespace=False)
+                json.dumps(home_schema(registry)), **self.ws)
             self.compile_seconds[home] = time.perf_counter() - t0
         return self.cache[home]
