@@ -16,7 +16,7 @@ library: xgrammar
 # Condition B whitespace. false = compact JSON only (", " and ": " separators,
 # no newlines). true = the model may indent/pretty-print as it does in A and C,
 # with at most max_whitespace consecutive whitespace characters.
-grammar_any_whitespace: false
+grammar_any_whitespace: true
 grammar_max_whitespace: 32
 
 seed: 42

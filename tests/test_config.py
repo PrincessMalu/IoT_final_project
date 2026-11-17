@@ -17,3 +17,7 @@ def test_thinking_flag_switches_sampling():
 def test_hash_changes_with_config():
     assert config_hash(load_config()) == config_hash(load_config())
     assert config_hash(load_config()) != config_hash(load_config(seed=7))
+
+
+def test_b_grammar_allows_pretty_printing_by_default():
+    assert load_config()["grammar_any_whitespace"] is True

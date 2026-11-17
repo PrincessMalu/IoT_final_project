@@ -94,8 +94,9 @@ temperature ranges and hvac modes, and the abstention form. `tests/test_grammar.
 checks grammar vs. validator on every service × entity pair in all five homes.
 
 Left out (all make B stricter than the validator, never looser):
-fixed key order; fixed whitespace when `grammar_any_whitespace: false`; no empty
-`"data": {}` on services without data keys.
+fixed key order; at most 32 consecutive whitespace characters (`grammar_any_whitespace: true`,
+the default, lets B indent like A and C so token counts are comparable; `false` forces
+compact JSON); no empty `"data": {}` on services without data keys.
 
 Thinking mode (off by default): stage 1 generates freely up to `</think>`, stage 2
 continues from there under the grammar, within the same total token budget.

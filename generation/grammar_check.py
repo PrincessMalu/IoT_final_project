@@ -12,6 +12,7 @@ from pathlib import Path
 import xgrammar as xg
 from transformers import AutoTokenizer
 
+from generation.config import load_config
 from generation.grammar import GrammarCache, home_schema
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,7 +29,10 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3-8B")
     args = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(args.model)
-    cache = GrammarCache(tok)
+    cfg = load_config()
+    cache = GrammarCache(tok, any_whitespace=cfg["grammar_any_whitespace"],
+                         max_whitespace=cfg["grammar_max_whitespace"])
+    print(f"grammar_any_whitespace={cfg['grammar_any_whitespace']}")
     regs = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "data/registries").glob("*.json"))}
     print(f"xgrammar {__import__('importlib.metadata').metadata.version('xgrammar')}, tokenizer {args.model}")
     print(f"{'home':5} {'entities':>8} {'schema KB':>9} {'compile s':>9} {'cached s':>9}")
