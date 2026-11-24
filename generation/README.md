@@ -62,6 +62,19 @@ immediately. Rerunning the same command skips logged prompts and drops a half-wr
 last line. A results file never mixes configs: if the config hash differs, the run stops
 and asks for a different `--out`.
 
+**Modal (free GPU credits).** `generation/modal_app.py` runs the same pipeline on a Modal L4
+GPU and copies the results to `results/<out>/` locally, with `environment.txt` (GPU,
+versions, git commit). After `python -m modal setup` (one-time login):
+
+```bash
+python -m modal run generation/modal_app.py --only-check        # tests + grammar timing in the cloud image (CPU)
+python -m modal run generation/modal_app.py --conditions B --out smoke --ids MC-01   # one prompt on the GPU
+python -m modal run generation/modal_app.py --out pilot          # pilot: A, B, C on all prompts
+```
+
+Results also stay on the Modal volume `iot-results`; rerunning the same command resumes.
+The model is cached on the volume `iot-hf-cache`, so it downloads once.
+
 **Colab.** Open `generation/colab_pilot.ipynb` with an L4 or A100 runtime (Qwen3-8B in
 bf16 needs ~17 GB; a T4 is too small). The branch must be pushed to GitHub first.
 

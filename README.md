@@ -75,6 +75,7 @@ Added files:
 | `generation/backends.py`, `generation/runner.py` | Model backends (real + mock) and the A/B/C loop with JSONL logging |
 | `generation/score_results.py` | Scores whole results files with `evalkit.scorer.score` |
 | `generation/analyze.py` | B vs C cost figure, retry histogram, failure-type stacked bar |
+| `generation/modal_app.py` | Runs the pipeline on a Modal cloud GPU (free credits); `python -m modal run generation/modal_app.py` |
 | `generation/colab_pilot.ipynb` | Colab notebook (L4/A100): install, load Qwen3-8B, run pilot, score, plot |
 | `generation/requirements.txt` | Pinned versions for the generation side |
 | `tests/test_{config,prompts,grammar,runner,analysis}.py` | Tests for the above (no model needed) |
