@@ -21,3 +21,9 @@ def test_hash_changes_with_config():
 
 def test_b_grammar_allows_pretty_printing_by_default():
     assert load_config()["grammar_any_whitespace"] is True
+
+
+def test_dtype_override_changes_hash():
+    assert load_config()["dtype"] == "bfloat16"
+    fp16 = load_config(dtype="float16")
+    assert fp16["dtype"] == "float16" and config_hash(fp16) != config_hash(load_config())

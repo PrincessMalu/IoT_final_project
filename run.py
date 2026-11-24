@@ -29,6 +29,8 @@ def parse_args():
     ap.add_argument("--model", help="override model_name, e.g. Qwen/Qwen3-0.6B for a CPU smoke test")
     ap.add_argument("--thinking", action="store_true", default=None, help="turn Qwen3 thinking mode on")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--dtype", choices=["bfloat16", "float16", "float32"],
+                    help="override dtype, e.g. float16 on GPUs without bfloat16 (T4)")
     ap.add_argument("--device-map", default="auto", help="'auto' (GPU if available) or 'cpu'")
     ap.add_argument("--limit", type=int, help="only the first N prompts")
     ap.add_argument("--ids", nargs="+", help="only these prompt ids")
@@ -38,10 +40,14 @@ def parse_args():
 def main():
     """Load config, prompts and registries, then run each requested condition."""
     args = parse_args()
-    cfg = load_config(args.config, model_name=args.model, thinking=args.thinking, seed=args.seed)
+    cfg = load_config(args.config, model_name=args.model, thinking=args.thinking, seed=args.seed,
+                      dtype=args.dtype)
     if args.mock:
         cfg["mock"] = True   # mock results get their own config_hash
     h = config_hash(cfg)
+    # Save the exact resolved config next to the results, so config_hash can be looked up.
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    (Path(args.out) / f"config_{h}.json").write_text(json.dumps(cfg, indent=2, sort_keys=True))
     items = load_jsonl(args.prompts)
     if args.ids:
         items = [it for it in items if it["id"] in set(args.ids)]

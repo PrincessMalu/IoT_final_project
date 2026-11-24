@@ -16,6 +16,8 @@ def load_config(path=DEFAULT_CONFIG, **overrides):
             cfg[k] = v
     if cfg["library"] != "xgrammar":
         raise ValueError(f"library {cfg['library']!r} is not implemented; use xgrammar")
+    if cfg["dtype"] not in ("bfloat16", "float16", "float32"):
+        raise ValueError(f"dtype {cfg['dtype']!r} must be bfloat16, float16 or float32")
     return cfg
 
 

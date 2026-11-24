@@ -75,6 +75,13 @@ python -m modal run generation/modal_app.py --out pilot          # pilot: A, B, 
 Results also stay on the Modal volume `iot-results`; rerunning the same command resumes.
 The model is cached on the volume `iot-hf-cache`, so it downloads once.
 
+**Kaggle (free, no card).** `generation/kaggle_pilot.ipynb` runs the pilot on Kaggle's free
+2x T4 GPUs. T4s have no bfloat16, so it passes `--dtype float16` (all conditions). A smoke
+test on one prompt stops the notebook if float16 output does not parse. Results land in
+`/kaggle/working/results/` (notebook output), with `environment.txt` and `config_<hash>.json`.
+
+Every run writes `config_<hash>.json` (the exact resolved config) into its `--out` folder.
+
 **Colab.** Open `generation/colab_pilot.ipynb` with an L4 or A100 runtime (Qwen3-8B in
 bf16 needs ~17 GB; a T4 is too small). The branch must be pushed to GitHub first.
 

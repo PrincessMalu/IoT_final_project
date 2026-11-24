@@ -96,8 +96,10 @@ class HFBackend:
                 "latency_s": time.perf_counter() - t0}
 
     def _sync(self):
+        """Wait for all GPUs (the model may be split across several) before timing."""
         if self.torch.cuda.is_available():
-            self.torch.cuda.synchronize()
+            for i in range(self.torch.cuda.device_count()):
+                self.torch.cuda.synchronize(i)
 
 
 class MockBackend:

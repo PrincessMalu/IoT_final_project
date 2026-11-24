@@ -61,3 +61,14 @@ def test_refuses_to_mix_configs(tmp_path):
     run_condition("A", ITEMS[:1], REGS, MockBackend(ITEMS, "A"), CFG, H, tmp_path)
     with pytest.raises(SystemExit):
         run_condition("A", ITEMS, REGS, MockBackend(ITEMS, "A"), CFG, "otherhash", tmp_path)
+
+
+def test_cli_saves_resolved_config(tmp_path):
+    import subprocess, sys
+    subprocess.run([sys.executable, "run.py", "--condition", "A", "--prompts", "data/prompts.jsonl",
+                    "--out", str(tmp_path), "--mock", "--dtype", "float16", "--limit", "1"],
+                   cwd=ROOT, check=True, capture_output=True)
+    (cfg_file,) = tmp_path.glob("config_*.json")
+    saved = json.loads(cfg_file.read_text())
+    assert saved["dtype"] == "float16" and saved["mock"] is True
+    assert load_jsonl(tmp_path / "A.jsonl")[0]["config_hash"] == cfg_file.stem.removeprefix("config_")
