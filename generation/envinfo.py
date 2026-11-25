@@ -30,7 +30,7 @@ def report():
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     commit = git("rev-parse", "HEAD") or "unknown"
-    lines.append(f"git: {commit}" + (" (UNCOMMITTED CHANGES)" if git("status", "--porcelain") else ""))
+    lines.append(f"git: {commit}" + (" (UNCOMMITTED CHANGES)" if git("status", "--porcelain", "--untracked-files=no") else ""))
     return "\n".join(lines) + "\n"
 
 

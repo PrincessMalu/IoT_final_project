@@ -81,7 +81,7 @@ def _git_info():
     """Commit hash and whether the working tree has uncommitted changes."""
     def git(*args):
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    dirty = git("status", "--porcelain")
+    dirty = git("status", "--porcelain", "--untracked-files=no")
     return f"git: {git('rev-parse', 'HEAD')}" + (" (UNCOMMITTED CHANGES)" if dirty else " (clean)")
 
 
