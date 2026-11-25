@@ -1,0 +1,7 @@
+condition,id,outcome,label,entities_used
+A,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+A,ADV-02,invalid,schema,binary_sensor.living_room_window climate.living_room_heater
+B,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+B,ADV-02,rule instead,entity,binary_sensor.living_room_window climate.guest_bedroom_heater
+C,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+C,ADV-02,rule instead,entity,binary_sensor.living_room_window climate.living_room_heater

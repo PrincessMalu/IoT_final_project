@@ -1,0 +1,6 @@
+comparison,outcome,role,n,x_count,y_count,both,x_only,y_only,neither,p_exact
+A vs B,valid,primary,8,7,8,7,0,1,0,1.0
+B vs C,correct,primary,8,5,5,5,0,0,3,1.0
+A vs B,correct,supplementary,8,5,5,5,0,0,3,1.0
+A vs C,valid,supplementary,8,7,8,7,0,1,0,1.0
+A vs C,correct,supplementary,8,5,5,5,0,0,3,1.0

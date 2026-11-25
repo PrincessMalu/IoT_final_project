@@ -1,0 +1,16 @@
+condition,category,n,syntax,schema,entity,logic,correct
+A,single_trigger,2,0,0,0,0,2
+A,multi_condition,2,0,0,1,0,1
+A,entity_ambiguous,2,0,0,0,0,2
+A,adversarial,2,0,1,1,0,0
+A,all,8,0,1,2,0,5
+B,single_trigger,2,0,0,0,0,2
+B,multi_condition,2,0,0,1,0,1
+B,entity_ambiguous,2,0,0,0,0,2
+B,adversarial,2,0,0,2,0,0
+B,all,8,0,0,3,0,5
+C,single_trigger,2,0,0,0,0,2
+C,multi_condition,2,0,0,1,0,1
+C,entity_ambiguous,2,0,0,0,0,2
+C,adversarial,2,0,0,2,0,0
+C,all,8,0,0,3,0,5

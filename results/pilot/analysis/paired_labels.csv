@@ -1,0 +1,9 @@
+id,category,A,B,C
+ST-01,single_trigger,correct,correct,correct
+ST-02,single_trigger,correct,correct,correct
+MC-01,multi_condition,correct,correct,correct
+MC-02,multi_condition,entity,entity,entity
+EA-01,entity_ambiguous,correct,correct,correct
+EA-02,entity_ambiguous,correct,correct,correct
+ADV-01,adversarial,entity,entity,entity
+ADV-02,adversarial,schema,entity,entity

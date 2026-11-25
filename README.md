@@ -17,6 +17,7 @@ contract between the data/evaluation side and the generation side.
 | `evalkit/scorer.py` | Ordered scoring: syntax → schema → entity → logic → correct |
 | `scripts/build_registries.py` | Rebuilds registries from HomeBench |
 | `scripts/check_prompts.py` | Validates prompts, compiles JSONL |
+| `scripts/analyze_failures.py` | Failure-mode analysis of scored results: per-category labels, loud vs silent failures, paired transitions, exact McNemar tests, adversarial outcomes |
 | `tests/` | Tests for validator, simulator, scorer |
 
 ## Setup
@@ -88,6 +89,7 @@ python run.py --condition A B C --prompts data/prompts.jsonl --out results      
 python run.py --condition A B C --prompts data/prompts.jsonl --out results_mock --mock   # no model
 python -m generation.score_results --results results
 python -m generation.analyze --results results                                  # figures in results/figures/
+python scripts/analyze_failures.py --results results                            # tables + figure in results/analysis/
 ```
 
 Results go to `results/<condition>.jsonl`, one line per prompt, with the SPEC §6 fields

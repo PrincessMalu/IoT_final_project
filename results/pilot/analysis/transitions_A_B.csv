@@ -1,0 +1,6 @@
+A \ B,syntax,schema,entity,logic,correct
+syntax,0,0,0,0,0
+schema,0,0,1,0,0
+entity,0,0,2,0,0
+logic,0,0,0,0,0
+correct,0,0,0,0,5
