@@ -15,6 +15,7 @@ DUPLICATE_HOMES = {24, 43}
 DUP_ROOMS = ["living_room", "master_bedroom"]
 
 DROPPED = {"trash", "water_heater"}
+CELSIUS_RANGE = (16, 30)   # setpoint range used for every climate device
 ROOM_FIX = {"ding_room": "dining_room"}
 
 
@@ -72,7 +73,13 @@ def convert(room, dev, raw):
         attrs = {}
         if t:
             feats.append("temperature")
-            attrs.update(temperature=num(t["value"]), min_temp=num(t["lowest"]), max_temp=num(t["highest"]))
+            lo, hi, cur = num(t["lowest"]), num(t["highest"]), num(t["value"])
+            if (lo, hi) != CELSIUS_RANGE:
+                # Some HomeBench heaters use a 30-100 scale while every other climate
+                # device and all our sensors are in °C. Rescale linearly onto 16-30 °C.
+                cur = round(CELSIUS_RANGE[0] + (cur - lo) * (CELSIUS_RANGE[1] - CELSIUS_RANGE[0]) / (hi - lo))
+                lo, hi = CELSIUS_RANGE
+            attrs.update(temperature=cur, min_temp=lo, max_temp=hi)
         if m:
             feats.append("hvac_mode")
             attrs.update(hvac_mode=m["value"], hvac_modes=list(m["options"]))

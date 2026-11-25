@@ -120,9 +120,9 @@
       "device_class": null,
       "state": "on",
       "attributes": {
-        "temperature": 83,
-        "min_temp": 30,
-        "max_temp": 100
+        "temperature": 27,
+        "min_temp": 16,
+        "max_temp": 30
       },
       "features": [
         "turn_on",

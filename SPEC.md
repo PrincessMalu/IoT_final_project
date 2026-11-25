@@ -14,8 +14,13 @@ HomeBench has only actuators and one device of each type per room, so we:
 - **Add near-duplicates** in homes 24 and 43 only (ceiling light + lamp in the living
   room and master bedroom) for the Entity-Ambiguous category.
 - Fix HomeBench typos (`ding_room` → `dining_room`, `" degree"` → `degree`).
+- **Rescale heater setpoints to °C.** Four HomeBench heaters (h24 guest bedroom,
+  h43 living room and study room, h93 bathroom) use a 30–100 temperature scale,
+  while every other climate device and all sensors use °C. Their range is mapped
+  linearly onto 16–30 °C (current value 83 → 27). Found in the pilot, where the
+  grammar forced a "set to 18 degrees" request onto a 30–100 heater as "100".
 
-"adapted from HomeBench".
+The paper should describe the data as "adapted from HomeBench" and list these changes.
 
 ## 2. Registry format (one JSON file per home, `data/registries/<home_id>.json`)
 
