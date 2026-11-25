@@ -1,0 +1,4 @@
+condition,syntax,schema,entity,logic,correct
+A,0,1,2,0,5
+B,0,0,3,0,5
+C,0,0,3,0,5

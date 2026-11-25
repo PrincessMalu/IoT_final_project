@@ -1,0 +1,7 @@
+condition,measure,mean
+B,prompt_tokens,2575.125
+C,prompt_tokens,2917.25
+B,completion_tokens,106.625
+C,completion_tokens,118.75
+B,latency_s,8.715
+C,latency_s,9.161

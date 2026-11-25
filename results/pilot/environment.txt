@@ -1,0 +1,8 @@
+gpu: NVIDIA L4 (22.1 GiB)
+python: 3.12.16
+torch: 2.15.0+cu132 (CUDA 13.2)
+transformers: 5.23.0
+accelerate: 1.16.0
+xgrammar: 0.2.9
+git: a00abac92b0f08b5192d9ba51f0da5bd2e53d1d9 (UNCOMMITTED CHANGES)
+note: the UNCOMMITTED CHANGES flag above was only the untracked results/ folder; no tracked files differed from a00abac (check fixed in a6c3701).

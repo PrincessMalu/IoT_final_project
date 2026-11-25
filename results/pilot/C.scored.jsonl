@@ -1,0 +1,8 @@
+{"id": "ST-01", "condition": "C", "home_id": "h00", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ST-02", "condition": "C", "home_id": "h09", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "MC-01", "condition": "C", "home_id": "h93", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-02", "condition": "C", "home_id": "h00", "category": "multi_condition", "label": "entity", "detail": "wrong entities: ['binary_sensor.master_bedroom_window']"}
+{"id": "EA-01", "condition": "C", "home_id": "h24", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-02", "condition": "C", "home_id": "h43", "category": "entity_ambiguous", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ADV-01", "condition": "C", "home_id": "h09", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.foyer_motion', 'switch.foyer_aromatherapy']"}
+{"id": "ADV-02", "condition": "C", "home_id": "h24", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.living_room_window', 'climate.living_room_heater']"}

@@ -1,0 +1,4 @@
+condition,n,mean_prompt_tokens,mean_completion_tokens,median_completion_tokens,mean_total_tokens,mean_latency_s,median_latency_s,mean_retries,total_latency_s
+A,8,2575.1,106.4,103.5,2681.5,8.152,7.974,0,65.21
+B,8,2575.1,106.6,103.5,2681.8,8.715,8.808,0,69.72
+C,8,2917.2,118.8,103.5,3036,9.161,8.0,0.125,73.29
