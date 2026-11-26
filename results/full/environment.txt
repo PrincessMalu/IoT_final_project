@@ -1,0 +1,7 @@
+gpu: NVIDIA L4 (22.1 GiB)
+python: 3.12.16
+torch: 2.15.0+cu132 (CUDA 13.2)
+transformers: 5.23.0
+accelerate: 1.16.0
+xgrammar: 0.2.9
+git: cb423b883a5586ca1e88335714bda9e735f8c8a5 (clean)

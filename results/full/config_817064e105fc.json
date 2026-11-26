@@ -1,0 +1,28 @@
+{
+  "dtype": "bfloat16",
+  "grammar_any_whitespace": true,
+  "grammar_max_whitespace": 32,
+  "library": "xgrammar",
+  "max_new_tokens": {
+    "non_thinking": 1024,
+    "thinking": 8192
+  },
+  "model_name": "Qwen/Qwen3-8B",
+  "retry_limit": 3,
+  "sampling": {
+    "non_thinking": {
+      "min_p": 0.0,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "thinking": {
+      "min_p": 0.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95
+    }
+  },
+  "seed": 42,
+  "thinking": false
+}

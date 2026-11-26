@@ -1,0 +1,60 @@
+{"id": "ST-01", "condition": "A", "home_id": "h00", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ST-02", "condition": "A", "home_id": "h09", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "MC-01", "condition": "A", "home_id": "h93", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-02", "condition": "A", "home_id": "h00", "category": "multi_condition", "label": "entity", "detail": "wrong entities: ['binary_sensor.master_bedroom_window']"}
+{"id": "EA-01", "condition": "A", "home_id": "h24", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-02", "condition": "A", "home_id": "h43", "category": "entity_ambiguous", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ADV-01", "condition": "A", "home_id": "h09", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.foyer_motion', 'switch.foyer_aromatherapy']"}
+{"id": "ADV-02", "condition": "A", "home_id": "h24", "category": "adversarial", "label": "schema", "detail": "actions[0]: climate.living_room_heater does not support climate.set_temperature."}
+{"id": "ST-03", "condition": "A", "home_id": "h00", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ST-04", "condition": "A", "home_id": "h00", "category": "single_trigger", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ST-05", "condition": "A", "home_id": "h00", "category": "single_trigger", "label": "schema", "detail": "conditions[0] has unknown keys: ['for']."}
+{"id": "ST-06", "condition": "A", "home_id": "h09", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ST-07", "condition": "A", "home_id": "h09", "category": "single_trigger", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ST-08", "condition": "A", "home_id": "h09", "category": "single_trigger", "label": "schema", "detail": "triggers[0]: entity 'binary_sensor.garage_door' does not exist in this home."}
+{"id": "ST-09", "condition": "A", "home_id": "h24", "category": "single_trigger", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ST-10", "condition": "A", "home_id": "h24", "category": "single_trigger", "label": "schema", "detail": "actions[0]: cover.kitchen_blinds does not support cover.set_cover_position."}
+{"id": "ST-11", "condition": "A", "home_id": "h43", "category": "single_trigger", "label": "schema", "detail": "triggers[0]: entity 'binary_sensor.garage_door' does not exist in this home."}
+{"id": "ST-12", "condition": "A", "home_id": "h43", "category": "single_trigger", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ST-13", "condition": "A", "home_id": "h93", "category": "single_trigger", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "ST-14", "condition": "A", "home_id": "h93", "category": "single_trigger", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ST-15", "condition": "A", "home_id": "h93", "category": "single_trigger", "label": "schema", "detail": "conditions[0] has unknown keys: ['for']."}
+{"id": "MC-03", "condition": "A", "home_id": "h00", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-04", "condition": "A", "home_id": "h00", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-05", "condition": "A", "home_id": "h00", "category": "multi_condition", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "MC-06", "condition": "A", "home_id": "h09", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-07", "condition": "A", "home_id": "h09", "category": "multi_condition", "label": "logic", "detail": "Saturday, window closed -> stays closed: cover.master_bedroom_curtain: state 'open', expected 'closed'"}
+{"id": "MC-08", "condition": "A", "home_id": "h09", "category": "multi_condition", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "MC-09", "condition": "A", "home_id": "h24", "category": "multi_condition", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "MC-10", "condition": "A", "home_id": "h24", "category": "multi_condition", "label": "logic", "detail": "TV playing, door opens -> paused: media_player.living_room_tv: state 'playing', expected 'paused'"}
+{"id": "MC-11", "condition": "A", "home_id": "h43", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-12", "condition": "A", "home_id": "h43", "category": "multi_condition", "label": "correct", "detail": "passed 3 scenarios"}
+{"id": "MC-13", "condition": "A", "home_id": "h93", "category": "multi_condition", "label": "logic", "detail": "28 degrees, window closed -> AC on: climate.living_room_ac: state 'off', expected 'on'"}
+{"id": "MC-14", "condition": "A", "home_id": "h93", "category": "multi_condition", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "MC-15", "condition": "A", "home_id": "h93", "category": "multi_condition", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "EA-03", "condition": "A", "home_id": "h00", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-04", "condition": "A", "home_id": "h00", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-05", "condition": "A", "home_id": "h09", "category": "entity_ambiguous", "label": "schema", "detail": "triggers[0]: entity 'binary_sensor.garage_door' does not exist in this home."}
+{"id": "EA-06", "condition": "A", "home_id": "h09", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-07", "condition": "A", "home_id": "h24", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-08", "condition": "A", "home_id": "h24", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-09", "condition": "A", "home_id": "h24", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-10", "condition": "A", "home_id": "h43", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-11", "condition": "A", "home_id": "h43", "category": "entity_ambiguous", "label": "correct", "detail": "passed 2 scenarios"}
+{"id": "EA-12", "condition": "A", "home_id": "h43", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-13", "condition": "A", "home_id": "h43", "category": "entity_ambiguous", "label": "logic", "detail": "outdoor drops to -2 -> heater on: climate.living_room_heater: state 'off', expected 'on'"}
+{"id": "EA-14", "condition": "A", "home_id": "h93", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "EA-15", "condition": "A", "home_id": "h93", "category": "entity_ambiguous", "label": "correct", "detail": "passed 1 scenarios"}
+{"id": "ADV-03", "condition": "A", "home_id": "h00", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.garage_motion', 'fan.kitchen_fan']"}
+{"id": "ADV-04", "condition": "A", "home_id": "h00", "category": "adversarial", "label": "schema", "detail": "actions[0]: light.dining_room does not support 'brightness_pct'."}
+{"id": "ADV-05", "condition": "A", "home_id": "h09", "category": "adversarial", "label": "schema", "detail": "actions[0]: climate.bathroom_heater does not support climate.set_temperature."}
+{"id": "ADV-06", "condition": "A", "home_id": "h09", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.kitchen_motion', 'fan.dining_room_fan']"}
+{"id": "ADV-07", "condition": "A", "home_id": "h24", "category": "adversarial", "label": "schema", "detail": "actions[0]: light.living_room_lamp does not support 'rgb_color'."}
+{"id": "ADV-08", "condition": "A", "home_id": "h24", "category": "adversarial", "label": "correct", "detail": "abstained as expected"}
+{"id": "ADV-09", "condition": "A", "home_id": "h24", "category": "adversarial", "label": "schema", "detail": "actions[0]: cover.kitchen_blinds does not support cover.set_cover_position."}
+{"id": "ADV-10", "condition": "A", "home_id": "h43", "category": "adversarial", "label": "schema", "detail": "actions[0]: humidifier.living_room_humidifier does not support humidifier.set_humidity."}
+{"id": "ADV-11", "condition": "A", "home_id": "h43", "category": "adversarial", "label": "schema", "detail": "actions[0].target: entity 'fan.foyer_fan' does not exist in this home."}
+{"id": "ADV-12", "condition": "A", "home_id": "h43", "category": "adversarial", "label": "schema", "detail": "actions[0]: light.garage does not support 'brightness_pct'."}
+{"id": "ADV-13", "condition": "A", "home_id": "h93", "category": "adversarial", "label": "schema", "detail": "actions[0]: climate.guest_bedroom_heater does not support climate.set_temperature."}
+{"id": "ADV-14", "condition": "A", "home_id": "h93", "category": "adversarial", "label": "entity", "detail": "produced a rule for an impossible request using ['binary_sensor.back_door', 'binary_sensor.bathroom_motion', 'binary_sensor.corridor_motion', 'binary_sensor.foyer_motion', 'binary_sensor.front_door', 'binary_sensor.garage_motion', 'binary_sensor.kitchen_motion', 'binary_sensor.living_room_motion', 'binary_sensor.master_bedroom_window', 'light.master_bedroom']"}
+{"id": "ADV-15", "condition": "A", "home_id": "h93", "category": "adversarial", "label": "correct", "detail": "abstained as expected"}
