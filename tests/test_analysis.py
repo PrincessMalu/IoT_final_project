@@ -18,4 +18,5 @@ def test_mock_pipeline_end_to_end(tmp_path):
     for name in ("cost_comparison", "retry_histogram", "failure_types"):
         assert (figs / f"{name}.pdf").exists() and (figs / f"{name}.png").exists()
     # Mock B always emits gold/abstention, so the evalkit scorer must call all of it correct.
-    assert "B,0,0,0,0,8" in (figs / "failure_types.csv").read_text().replace("\r", "")
+    n = len((ROOT / "data" / "prompts.jsonl").read_text().splitlines())
+    assert f"B,0,0,0,0,{n}" in (figs / "failure_types.csv").read_text().replace("\r", "")
