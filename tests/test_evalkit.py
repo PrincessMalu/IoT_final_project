@@ -64,7 +64,7 @@ def test_markdown_fence_is_tolerated():
 def test_syntax_errors():
     assert label('{"alias": "x", "triggers": [') == "syntax"            # truncated
     assert label("just some prose") == "syntax"
-    assert label(GOLD.replace('"to": "on"', '"to": on')) == "syntax"   # bare word is invalid JSON
+    assert label(GOLD.replace('"to": "on"', '"to": on')) == "syntax"   
     assert label("Here is the rule:\n" + GOLD) == "syntax"              # text outside the object
     assert label('["not", "an", "object"]') == "syntax"
     assert label('{"alias": NaN}') == "syntax"

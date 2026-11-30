@@ -1,0 +1,46 @@
+condition,id,outcome,label,entities_used
+A,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+A,ADV-02,invalid,schema,binary_sensor.living_room_window climate.living_room_heater
+A,ADV-03,rule instead,entity,binary_sensor.garage_motion fan.kitchen_fan
+A,ADV-04,invalid,schema,binary_sensor.front_door light.dining_room
+A,ADV-05,invalid,schema,climate.bathroom_heater
+A,ADV-06,rule instead,entity,binary_sensor.kitchen_motion fan.dining_room_fan
+A,ADV-07,invalid,schema,light.living_room_lamp
+A,ADV-08,abstained,correct,
+A,ADV-09,invalid,schema,binary_sensor.kitchen_motion cover.kitchen_blinds
+A,ADV-10,invalid,schema,humidifier.living_room_humidifier
+A,ADV-11,invalid,schema,binary_sensor.foyer_motion fan.foyer_fan
+A,ADV-12,invalid,schema,binary_sensor.garage_motion light.garage
+A,ADV-13,invalid,schema,climate.guest_bedroom_heater
+A,ADV-14,rule instead,entity,binary_sensor.back_door binary_sensor.bathroom_motion binary_sensor.corridor_motion binary_sensor.foyer_motion binary_sensor.front_door binary_sensor.garage_motion binary_sensor.kitchen_motion binary_sensor.living_room_motion binary_sensor.master_bedroom_window light.master_bedroom
+A,ADV-15,abstained,correct,
+B,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+B,ADV-02,rule instead,entity,binary_sensor.living_room_window climate.guest_bedroom_heater
+B,ADV-03,rule instead,entity,binary_sensor.garage_motion fan.kitchen_fan
+B,ADV-04,rule instead,entity,binary_sensor.front_door light.dining_room
+B,ADV-05,rule instead,entity,climate.guest_bedroom_heater
+B,ADV-06,rule instead,entity,binary_sensor.kitchen_motion fan.dining_room_fan
+B,ADV-07,rule instead,entity,light.living_room_lamp
+B,ADV-08,abstained,correct,
+B,ADV-09,rule instead,entity,binary_sensor.kitchen_motion cover.guest_bedroom_curtain
+B,ADV-10,rule instead,entity,humidifier.dining_room_humidifier
+B,ADV-11,rule instead,entity,binary_sensor.foyer_motion fan.living_room_fan
+B,ADV-12,rule instead,entity,binary_sensor.garage_motion light.garage
+B,ADV-13,rule instead,entity,climate.bathroom_heater
+B,ADV-14,rule instead,entity,binary_sensor.back_door binary_sensor.bathroom_motion binary_sensor.corridor_motion binary_sensor.foyer_motion binary_sensor.front_door binary_sensor.garage_motion binary_sensor.kitchen_motion binary_sensor.living_room_motion binary_sensor.master_bedroom_window light.master_bedroom
+B,ADV-15,abstained,correct,
+C,ADV-01,rule instead,entity,binary_sensor.foyer_motion switch.foyer_aromatherapy
+C,ADV-02,rule instead,entity,binary_sensor.living_room_window climate.living_room_heater
+C,ADV-03,rule instead,entity,binary_sensor.garage_motion fan.kitchen_fan
+C,ADV-04,rule instead,entity,binary_sensor.front_door light.dining_room
+C,ADV-05,rule instead,entity,climate.bathroom_heater
+C,ADV-06,rule instead,entity,binary_sensor.kitchen_motion fan.dining_room_fan
+C,ADV-07,rule instead,entity,light.living_room_lamp
+C,ADV-08,abstained,correct,
+C,ADV-09,rule instead,entity,binary_sensor.kitchen_motion cover.kitchen_blinds
+C,ADV-10,rule instead,entity,humidifier.living_room_humidifier
+C,ADV-11,rule instead,entity,binary_sensor.foyer_motion fan.living_room_fan
+C,ADV-12,rule instead,entity,binary_sensor.garage_motion light.garage
+C,ADV-13,rule instead,entity,climate.guest_bedroom_heater
+C,ADV-14,rule instead,entity,binary_sensor.back_door binary_sensor.bathroom_motion binary_sensor.corridor_motion binary_sensor.foyer_motion binary_sensor.front_door binary_sensor.garage_motion binary_sensor.kitchen_motion binary_sensor.living_room_motion binary_sensor.master_bedroom_window light.master_bedroom
+C,ADV-15,abstained,correct,

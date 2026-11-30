@@ -1,0 +1,4 @@
+condition,n,loud,silent,correct,silent_share_of_failures
+A,60,15,9,36,0.375
+B,60,0,24,36,1.0
+C,60,0,21,39,1.0
