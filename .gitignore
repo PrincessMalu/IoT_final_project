@@ -1,2 +1,15 @@
 __pycache__/
 .pytest_cache/
+
+# Local environments
+.venv/
+venv/
+.env
+
+# Editor and AI coding-assistant folders
+.vscode/
+.idea/
+.claude/
+.cursor/
+CLAUDE.md
+AGENTS.md

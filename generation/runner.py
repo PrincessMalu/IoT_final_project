@@ -1,6 +1,6 @@
 """Run one condition (A, B or C) over a prompt file and append JSONL results.
 
-Log line = SPEC section 6 fields, plus extra fields agreed with Person 1:
+Log line = SPEC section 6 fields, plus extra fields agreed with the evaluation side:
   id, condition, output, attempts, prompt_tokens, completion_tokens, latency_s,
   retry_errors,                                   # SPEC 6
   home_id, category, parsed_output, abstained, num_retries, seed, config_hash,

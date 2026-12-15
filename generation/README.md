@@ -1,4 +1,4 @@
-# Generation side (Person 2)
+# Generation side
 
 Generates Home Assistant automations (JSON form, SPEC.md §3) from the benchmark
 prompts under three conditions, logs every run, and analyzes cost and failures.
@@ -25,7 +25,7 @@ The prompt is identical across conditions; C only appends a feedback turn on ret
 | `run.py` | Command line entry point |
 | `generation/score_results.py` | Scores whole results files with `evalkit.scorer.score` |
 | `generation/analyze.py` | B vs C cost figure, retry histogram, failure-type stacked bar (PDF + PNG + CSV) |
-| `generation/colab_pilot.ipynb` | Colab notebook: install, load Qwen3-8B, run the pilot, score, plot |
+| `generation/modal_app.py` | Runs the pipeline on a Modal cloud GPU (used for the paper's runs) |
 | `generation/requirements.txt` | Pinned versions |
 
 ## Setup (local, CPU)
@@ -62,28 +62,24 @@ immediately. Rerunning the same command skips logged prompts and drops a half-wr
 last line. A results file never mixes configs: if the config hash differs, the run stops
 and asks for a different `--out`.
 
-**Modal (free GPU credits).** `generation/modal_app.py` runs the same pipeline on a Modal L4
-GPU and copies the results to `results/<out>/` locally, with `environment.txt` (GPU,
-versions, git commit). After `python -m modal setup` (one-time login):
+**Modal (how the paper's results were produced).** `generation/modal_app.py` runs the same
+pipeline on a Modal NVIDIA L4 GPU and copies the results to `results/<out>/` locally, with
+`environment.txt` (GPU, versions, git commit). After `python -m modal setup` (one-time login):
 
 ```bash
 python -m modal run generation/modal_app.py --only-check        # tests + grammar timing in the cloud image (CPU)
 python -m modal run generation/modal_app.py --conditions B --out smoke --ids MC-01   # one prompt on the GPU
-python -m modal run generation/modal_app.py --out pilot          # pilot: A, B, C on all prompts
+python -m modal run generation/modal_app.py --out full           # A, B, C on all 60 prompts (results/full/)
 ```
 
 Results also stay on the Modal volume `iot-results`; rerunning the same command resumes.
 The model is cached on the volume `iot-hf-cache`, so it downloads once.
 
-**Kaggle (free, no card).** `generation/kaggle_pilot.ipynb` runs the pilot on Kaggle's free
-2x T4 GPUs. T4s have no bfloat16, so it passes `--dtype float16` (all conditions). A smoke
-test on one prompt stops the notebook if float16 output does not parse. Results land in
-`/kaggle/working/results/` (notebook output), with `environment.txt` and `config_<hash>.json`.
-
 Every run writes `config_<hash>.json` (the exact resolved config) into its `--out` folder.
 
-**Colab.** Open `generation/colab_pilot.ipynb` with an L4 or A100 runtime (Qwen3-8B in
-bf16 needs ~17 GB; a T4 is too small). The branch must be pushed to GitHub first.
+**Other GPUs.** Qwen3-8B in bfloat16 needs about 17 GB of GPU memory (an L4 or A100 works).
+GPUs without bfloat16 support (e.g. T4) can run with `--dtype float16`, which changes
+`config_hash`; the paper's results all use bfloat16.
 
 ## Log format (`results/<condition>.jsonl`, one line per prompt)
 
