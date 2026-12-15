@@ -1,4 +1,4 @@
-"""Score whole results files with Person 1's evalkit scorer (called unchanged).
+"""Score whole results files with the evalkit scorer (called unchanged).
 
 Usage: python -m generation.score_results --results results [--prompts data/prompts.jsonl]
 For each <results>/<cond>.jsonl, writes <results>/<cond>.scored.jsonl with one line per

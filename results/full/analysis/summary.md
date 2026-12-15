@@ -137,13 +137,3 @@ A rule instead of abstaining either substitutes a real device or drops the missi
 | C | ADV-13 | rule instead | entity | climate.guest_bedroom_heater |
 | C | ADV-14 | rule instead | entity | binary_sensor.back_door binary_sensor.bathroom_motion binary_sensor.corridor_motion binary_sensor.foyer_motion binary_sensor.front_door binary_sensor.garage_motion binary_sensor.kitchen_motion binary_sensor.living_room_motion binary_sensor.master_bedroom_window light.master_bedroom |
 | C | ADV-15 | abstained | correct |  |
-
-
-#My thoughts
-Overall, constraining the output didn't change how many rules the model got right. A and B both got 36 of 60 correct. What changed was the kind of mistake. The 15 outputs that failed validation under A all passed validation under B, but none of them became correct. Instead, 13 picked the wrong device and 2 had the wrong logic, which means every failure under B was one the validator couldn't catch.
-
-Looking at individual prompts, there are specific examples of this. The model kept writing `binary_sensor.garage_door`, a sensor that doesn't exist (the home has a `cover.garage_door`). Under A that was rejected, and under B the grammar pushed it to a real sensor, usually the garage motion sensor. On ST-10 it tried to set the kitchen blinds to a position, which those blinds don't support, and under B it ended up controlling the living room curtain. The two `for` duration errors (ST-05 and ST-15) played out the same way. Under A they were invalid, and under B they became rules that fire right away instead of waiting.
-
-The adversarial prompts showed this most clearly. The model only abstained on the two prompts about missing speakers, and it did so in every condition. Under A, 9 of the 15 were rejected by the validator. Under B, 13 of 15 became rules that look reasonable but don't do what the user asked.
-
-Check-and-retry did slightly better (39 correct). The error messages maybe? gave the model information about which entity didn't exist, and that was enough to fix three of the garage and blinds prompts, though it used about 30% more tokens. We also didn't see the drop in reasoning that some prior work predicts. For every prompt that was already valid under A, B produced the same result. So the main effect of the grammar was to make every output deployable, but not more correct.
