@@ -154,3 +154,7 @@ Multiple Devices.* In Proceedings of ACL 2025 (Long Papers), pages 12230–12250
 Our code is released under the [MIT License](LICENSE). The HomeBench repository does not
 state a license, so the files in `data/registries/` are not covered by our MIT license
 and remain under HomeBench's terms.
+
+## AI use
+
+AI coding assistants (Claude Code) were used during development.
